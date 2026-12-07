@@ -5,98 +5,100 @@ import (
 )
 
 type Ammos struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	type string, `json:"type"`
-	passive string, `json:"passive"`
-	attackPower {name: string, amount: int},
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Type string, `json:"type"`
+	Passive string, `json:"passive"`
+	AttackPower {name: string, amount: int}, `json:"attackPower"`
 }
 type Armors struct {
-	id string, `json:"id"`
-	name string,  `json:"name"`
-	image string,  `json:"image"`
-	description string, `json:"description"`
-	category string, `json:"category"`
-	weight int, `json:"weight"`
-	dmgNegation {name: string, amount: int}, `json:"dmgNegation"`
-	resistance {name: string, amount: int}, `json:"resistance"`
+	ID string, `json:"id"`
+	Name string,  `json:"name"`
+	Image string,  `json:"image"`
+	Description string, `json:"description"`
+	Category string, `json:"category"`
+	Weight int, `json:"weight"`
+	DmgNegation {name: string, amount: int}, `json:"dmgNegation"`
+	Resistance {name: string, amount: int}, `json:"resistance"`
 }
-type Ashes of War struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	affinity string, `json:"affinity"`
-	skill string, `json:"skill"`
+type AshOfWar struct {
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Affinity string, `json:"affinity"`
+	Skill string, `json:"skill"`
 }
 type Bosses struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	location string, `json:"location"`
-	drops string[], `json:"drops"`
-	healthPoints string, `json:"healthPoints"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Region string, `json:"region"`
+	Description string, `json:"description"`
+	Location string, `json:"location"`
+	Drops []string, `json:"drops"`
+	HealthPoints string, `json:"healthPoints"`
 }
 type Classes struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string,  `json:"image"`
-	description string, `json:"description"`
-	stats { level: int, vigor: int, mind: int, endurance: int, strength: int, dexterity: int, intelligence: int, faith: int, arcane: int }, `json:"stats"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string,  `json:"image"`
+	Description string, `json:"description"`
+	Stats { level: int, vigor: int, mind: int, endurance: int, strength: int, dexterity: int, intelligence: int, faith: int, arcane: int }, `json:"stats"`
 }
 type Creatures struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	location string, `json:"location"`
-	drops string[], `json:"drops"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Location string, `json:"location"`
+	Drops []string, `json:"drops"`
 }
 type Incantations struct {
-	id string,  `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	type string, `json:"type"`
-	cost int, `json:"cost"`
-	slots int, `json:"slots"`
-	effects string, `json:"effects"`
-	requirements { name: string, amount: int}, `json:"requirements"`
+	ID string,  `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Type string, `json:"type"`
+	Cost int, `json:"cost"`
+	Slots int, `json:"slots"`
+	Effects string, `json:"effects"`
+	Requirements { name: string, amount: int}, `json:"requires"`
 }
 type Items struct {
-	id string,  `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	type string, `json:"type"`
-	effect string, `json:"effect"`
+	ID string,  `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Type string, `json:"type"`
+	Effect string, `json:"effect"`
 }
 type Locations struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Region string, `json:"region"`
+	Description string, `json:"description"`
 }
 type NPCs struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	location string, `json:"location"`
-	quote string, `json:"quote"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Quote string, `json:"quote"`
+	Role string, `json:"role"`
+	Location string, `json:"location"`
 }
 type Shields struct {
-	id string, `json:"id"`
-	name string, `json:"name"`
-	image string, `json:"image"`
-	description string, `json:"description"`
-	category string, `json:"category"`
-	weight int, `json:"weight"`
-	attack {name: string, amount: int}, `json:"attack"`
-	defense {name: string, amount: int}, `json:"defense"`
-	requiredAttributes {name: string, amount: int}, `json:"requiredAttributes"`
-	scalesWith {name: string, scaling: string}, `json:"scalesWith"`
+	ID string, `json:"id"`
+	Name string, `json:"name"`
+	Image string, `json:"image"`
+	Description string, `json:"description"`
+	Category string, `json:"category"`
+	Weight int, `json:"weight"`
+	Attack {name: string, amount: int}, `json:"attack"`
+	Defence {name: string, amount: int}, `json:"defence"`
+	RequiredAttributes {name: string, amount: int}, `json:"requiredAttributes"`
+	ScalesWith {name: string, scaling: string}, `json:"scalesWith"`
 }
