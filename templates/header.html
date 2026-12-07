@@ -1,0 +1,38 @@
+{{define "header"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataDex · Elden Ring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="entete">
+        <div class="entete-contenu">
+            <a href="/" class="logo">
+                <span class="logo-rune">&#10022;</span>
+                <span class="logo-texte">DataDex <small>Elden Ring</small></span>
+            </a>
+
+            <nav class="menu">
+                <a href="/">Accueil</a>
+                <a href="/armes">Armes</a>
+                <a href="/favoris">Favoris</a>
+            </nav>
+
+            <form class="recherche-mini" action="/recherche" method="get">
+                <input type="text" name="q" placeholder="Rechercher…" aria-label="Rechercher">
+                <select name="type" aria-label="Type">
+                    <option value="armes">Armes</option>
+                    <option value="boss">Boss</option>
+                </select>
+                <button type="submit" aria-label="Lancer la recherche">&#9906;</button>
+            </form>
+        </div>
+    </header>
+    <main class="page">
+{{end}}

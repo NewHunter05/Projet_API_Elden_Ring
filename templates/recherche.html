@@ -1,0 +1,41 @@
+{{/*
+    Données attendues :
+      .Recherche   string   le texte tapé (q)
+      .Type        string   "armes" ou "boss"
+      .Armes       []Arme   les résultats si Type vaut "armes"
+      .Boss        []Boss   les résultats si Type vaut "boss"
+*/}}
+{{template "header" .}}
+
+<div class="titre-page">
+    <h1>Recherche</h1>
+</div>
+
+<form class="recherche-grande" action="/recherche" method="get">
+    <input type="text" name="q" value="{{.Recherche}}" placeholder="Nom d'une arme ou d'un boss" aria-label="Rechercher">
+    <select name="type" aria-label="Type">
+        <option value="armes" {{if eq .Type "armes"}}selected{{end}}>Armes</option>
+        <option value="boss" {{if eq .Type "boss"}}selected{{end}}>Boss</option>
+    </select>
+    <button type="submit" class="bouton">Rechercher</button>
+</form>
+
+{{if eq .Type "boss"}}
+    <div class="grille">
+        {{range .Boss}}
+            {{template "carte-boss" .}}
+        {{else}}
+            <p class="vide">Aucun boss ne correspond à « {{.Recherche}} ».</p>
+        {{end}}
+    </div>
+{{else}}
+    <div class="grille">
+        {{range .Armes}}
+            {{template "carte-arme" .}}
+        {{else}}
+            <p class="vide">Aucune arme ne correspond à « {{.Recherche}} ».</p>
+        {{end}}
+    </div>
+{{end}}
+
+{{template "footer" .}}

@@ -1,0 +1,67 @@
+{{/*
+    Données attendues :
+      .Arme       Arme   l'arme à afficher
+      .EstFavori  bool   true si l'arme est déjà dans les favoris
+*/}}
+{{template "header" .}}
+
+{{with .Arme}}
+<article class="fiche">
+    <div class="fiche-image">
+        {{if .Image}}<img src="{{.Image}}" alt="{{.Name}}">{{else}}<span class="sans-image">&#10022;</span>{{end}}
+    </div>
+
+    <div class="fiche-texte">
+        <p class="etiquette">{{.Category}}</p>
+        <h1>{{.Name}}</h1>
+        <p class="fiche-description">{{.Description}}</p>
+        <p class="fiche-poids">Poids : <strong>{{.Weight}}</strong></p>
+
+        <div class="fiche-stats">
+            {{if .Attack}}
+            <div class="bloc-stats">
+                <h2>Attaque</h2>
+                <ul>
+                    {{range .Attack}}<li><span>{{.Name}}</span><strong>{{.Amount}}</strong></li>{{end}}
+                </ul>
+            </div>
+            {{end}}
+
+            {{if .RequiredAttributes}}
+            <div class="bloc-stats">
+                <h2>Prérequis</h2>
+                <ul>
+                    {{range .RequiredAttributes}}<li><span>{{.Name}}</span><strong>{{.Amount}}</strong></li>{{end}}
+                </ul>
+            </div>
+            {{end}}
+
+            {{if .ScalesWith}}
+            <div class="bloc-stats">
+                <h2>Évolution</h2>
+                <ul>
+                    {{range .ScalesWith}}<li><span>{{.Name}}</span><strong>{{.Scaling}}</strong></li>{{end}}
+                </ul>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</article>
+{{end}}
+
+<div class="fiche-actions">
+    {{if .EstFavori}}
+        <form action="/favoris/retirer" method="post">
+            <input type="hidden" name="id" value="{{.Arme.ID}}">
+            <button type="submit" class="bouton bouton-contour">&#9733; Retirer des favoris</button>
+        </form>
+    {{else}}
+        <form action="/favoris/ajouter" method="post">
+            <input type="hidden" name="id" value="{{.Arme.ID}}">
+            <button type="submit" class="bouton">&#9734; Ajouter aux favoris</button>
+        </form>
+    {{end}}
+    <a class="lien-retour" href="/armes">&larr; Retour à l'armurerie</a>
+</div>
+
+{{template "footer" .}}

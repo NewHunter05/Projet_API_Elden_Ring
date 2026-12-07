@@ -1,0 +1,28 @@
+{{/*
+    Morceaux réutilisables : une carte d'arme et une carte de boss.
+    Utilisation dans une page : {{template "carte-arme" .}} à l'intérieur d'un {{range}}.
+*/}}
+
+{{define "carte-arme"}}
+<a class="carte" href="/armes/{{.ID}}">
+    <div class="carte-image">
+        {{if .Image}}<img src="{{.Image}}" alt="{{.Name}}" loading="lazy">{{else}}<span class="sans-image">&#10022;</span>{{end}}
+    </div>
+    <div class="carte-texte">
+        <h3>{{.Name}}</h3>
+        {{if .Category}}<p class="etiquette">{{.Category}}</p>{{end}}
+    </div>
+</a>
+{{end}}
+
+{{define "carte-boss"}}
+<a class="carte carte-boss" href="/boss/{{.ID}}">
+    <div class="carte-image">
+        {{if .Image}}<img src="{{.Image}}" alt="{{.Name}}" loading="lazy">{{else}}<span class="sans-image">&#9760;</span>{{end}}
+    </div>
+    <div class="carte-texte">
+        <h3>{{.Name}}</h3>
+        {{if .Region}}<p class="etiquette">{{.Region}}</p>{{end}}
+    </div>
+</a>
+{{end}}

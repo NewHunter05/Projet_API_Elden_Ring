@@ -1,0 +1,34 @@
+{{/*
+    Données attendues :
+      .Armes              []Arme   la liste à afficher
+      .Page               int      numéro de la page actuelle (commence à 0)
+      .AfficherPrecedent  bool     true s'il existe une page avant
+      .PagePrecedente     int      numéro de la page d'avant
+      .AfficherSuivant    bool     true s'il existe une page après
+      .PageSuivante       int      numéro de la page d'après
+*/}}
+{{template "header" .}}
+
+<div class="titre-page">
+    <h1>L'armurerie</h1>
+    <p>Page {{.Page}}</p>
+</div>
+
+<div class="grille">
+    {{range .Armes}}
+        {{template "carte-arme" .}}
+    {{else}}
+        <p class="vide">Aucune arme à afficher.</p>
+    {{end}}
+</div>
+
+<nav class="pagination">
+    {{if .AfficherPrecedent}}
+        <a class="bouton bouton-contour" href="/armes?page={{.PagePrecedente}}">&larr; Précédent</a>
+    {{end}}
+    {{if .AfficherSuivant}}
+        <a class="bouton bouton-contour" href="/armes?page={{.PageSuivante}}">Suivant &rarr;</a>
+    {{end}}
+</nav>
+
+{{template "footer" .}}

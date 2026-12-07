@@ -1,0 +1,36 @@
+{{template "header" .}}
+
+<section class="banniere">
+    <p class="banniere-sur-titre">Bienvenue, Sans-éclat</p>
+    <h1>Le grimoire des Terres Intermédiaires</h1>
+    <p class="banniere-texte">Parcours les armes de l'Entre-terre, découvre les boss qui les gardent et garde tes trouvailles en favoris.</p>
+
+    <form class="recherche-grande" action="/recherche" method="get">
+        <input type="text" name="q" placeholder="Moonveil, Malenia, Rivers of Blood…" aria-label="Rechercher" required>
+        <select name="type" aria-label="Type">
+            <option value="armes">Armes</option>
+            <option value="boss">Boss</option>
+        </select>
+        <button type="submit" class="bouton">Rechercher</button>
+    </form>
+</section>
+
+<section class="raccourcis">
+    <a class="raccourci" href="/armes">
+        <span class="raccourci-icone">&#9876;</span>
+        <h2>Armes</h2>
+        <p>Toute l'armurerie, page par page.</p>
+    </a>
+    <a class="raccourci" href="/recherche?type=boss&amp;q=">
+        <span class="raccourci-icone">&#9760;</span>
+        <h2>Boss</h2>
+        <p>Les seigneurs et demi-dieux à abattre.</p>
+    </a>
+    <a class="raccourci" href="/favoris">
+        <span class="raccourci-icone">&#9733;</span>
+        <h2>Favoris</h2>
+        <p>Les armes que tu as mises de côté.</p>
+    </a>
+</section>
+
+{{template "footer" .}}
