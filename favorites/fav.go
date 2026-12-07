@@ -44,3 +44,28 @@ func AjouterFavori(id string) error {
 	}
 	return nil
 }
+
+func RetirerFavori(id string) error {
+	favoris, err := LireFavoris()
+	if err != nil {
+		return err
+	}
+	nouveaux := []string{}
+
+	for _, f := range favoris {
+		if f != id {
+			nouveaux = append(nouveaux, f)
+		}
+	}
+
+	contenu, err := json.MarshalIndent(nouveaux, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	err = os.WriteFile(cheminFichier, contenu, 0644)
+	if err != nil {
+		return err
+	}
+	return nil
+}
