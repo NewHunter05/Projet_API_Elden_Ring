@@ -1,20 +1,24 @@
-package main
+package main 
 
 import (
 	"fmt"
+	"io"
+	"log"
 	"net/http"
 )
 
-func homeHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "Hello")
-}
-
 func main() {
-	http.HandleFunc("/{$}", homeHandler)
-	fmt.Println("http://localhost:8080")
-	err := http.ListenAndServe(":8080", nil)
+	url := "https://eldenring.fanapis.com/api"
+	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
-		fmt.Println(err)
-
+		log.Fatal(err)
 	}
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer res.Body.Close()
+
+	body, err := io.ReadAll(res.Body)
+	fmt.Println(string(body))
 }
