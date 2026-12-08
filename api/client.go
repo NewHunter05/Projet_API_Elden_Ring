@@ -109,6 +109,18 @@ type Items struct {
 	Type        string `json:"type"`
 	Effect      string `json:"effect"`
 }
+type Weapons struct {
+	ID                 string    `json:"id"`
+	Name               string    `json:"name"`
+	Image              string    `json:"image"`
+	Description        string    `json:"description"`
+	Category           string    `json:"category"`
+	Weight             float64   `json:"weight"`
+	Attack             []Stat    `json:"attack"`
+	Defence            []Stat    `json:"defence"`
+	RequiredAttributes []Stat    `json:"requiredAttributes"`
+	ScalesWith         []Scaling `json:"scalesWith"`
+}
 type Locations struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`
@@ -193,12 +205,14 @@ func GetNPCs(limit int) ([]NPCs, error) {
 func GetShields(limit int) ([]Shields, error) {
 	return get[Shields](fmt.Sprintf("/shields?limit=%d", limit))
 }
+func GetWeapons(limit int) ([]Weapons, error) {
+	return get[Weapons](fmt.Sprintf("/weapons?limit=%d", limit))
+}
 // Catégories interrogeables depuis la barre de recherche.
 var Categories = []string{
 	"weapons", "shields", "armors", "ashes", "ammos", "bosses",
 	"classes", "creatures", "incantations", "items", "locations", "npcs",
 }
-
 var (
 	mu    sync.Mutex
 	cache = map[string][]map[string]any{}
