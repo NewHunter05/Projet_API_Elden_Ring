@@ -172,41 +172,64 @@ func get[T any](path string) ([]T, error) {
 	return r.Data, nil
 }
 
+// L'API ne renvoie jamais plus de 100 éléments par appel (même avec limit=1000).
+// getTout demande donc les pages une par une (page=0, 1, 2…) jusqu'à avoir
+// `limit` éléments ou jusqu'à la dernière page.
+const parAppel = 100
+
+func getTout[T any](chemin string, limit int) ([]T, error) {
+	tout := []T{}
+	for page := 0; len(tout) < limit; page++ {
+		lot, err := get[T](fmt.Sprintf("%s?limit=%d&page=%d", chemin, parAppel, page))
+		if err != nil {
+			return nil, err
+		}
+		tout = append(tout, lot...)
+		if len(lot) < parAppel {
+			break // dernière page atteinte
+		}
+	}
+	if len(tout) > limit {
+		tout = tout[:limit]
+	}
+	return tout, nil
+}
+
 func GetBosses(limit int) ([]Bosses, error) {
-	return get[Bosses](fmt.Sprintf("/bosses?limit=%d", limit))
+	return getTout[Bosses]("/bosses", limit)
 }
 func GetLocations(limit int) ([]Locations, error) {
-	return get[Locations](fmt.Sprintf("/locations?limit=%d", limit))
+	return getTout[Locations]("/locations", limit)
 }
 func GetClasses(limit int) ([]Classes, error) {
-	return get[Classes](fmt.Sprintf("/classes?limit=%d", limit))
+	return getTout[Classes]("/classes", limit)
 }
 func GetAmmos(limit int) ([]Ammos, error) {
-	return get[Ammos](fmt.Sprintf("/ammos?limit=%d", limit))
+	return getTout[Ammos]("/ammos", limit)
 }
 func GetArmors(limit int) ([]Armors, error) {
-	return get[Armors](fmt.Sprintf("/armors?limit=%d", limit))
+	return getTout[Armors]("/armors", limit)
 }
 func GetAshOfWar(limit int) ([]AshOfWar, error) {
-	return get[AshOfWar](fmt.Sprintf("/ashes?limit=%d", limit))
+	return getTout[AshOfWar]("/ashes", limit)
 }
 func GetCreatures(limit int) ([]Creatures, error) {
-	return get[Creatures](fmt.Sprintf("/creatures?limit=%d", limit))
+	return getTout[Creatures]("/creatures", limit)
 }
 func GetIncantations(limit int) ([]Incantations, error) {
-	return get[Incantations](fmt.Sprintf("/incantations?limit=%d", limit))
+	return getTout[Incantations]("/incantations", limit)
 }
 func GetItems(limit int) ([]Items, error) {
-	return get[Items](fmt.Sprintf("/items?limit=%d", limit))
+	return getTout[Items]("/items", limit)
 }
 func GetNPCs(limit int) ([]NPCs, error) {
-	return get[NPCs](fmt.Sprintf("/npcs?limit=%d", limit))
+	return getTout[NPCs]("/npcs", limit)
 }
 func GetShields(limit int) ([]Shields, error) {
-	return get[Shields](fmt.Sprintf("/shields?limit=%d", limit))
+	return getTout[Shields]("/shields", limit)
 }
 func GetWeapons(limit int) ([]Weapons, error) {
-	return get[Weapons](fmt.Sprintf("/weapons?limit=%d", limit))
+	return getTout[Weapons]("/weapons", limit)
 }
 
 // Catégories interrogeables depuis la barre de recherche.
@@ -227,7 +250,7 @@ func catalog(category string) ([]map[string]any, error) {
 	if data, ok := cache[category]; ok {
 		return data, nil
 	}
-	data, err := get[map[string]any](fmt.Sprintf("/%s?limit=1000", category))
+	data, err := getTout[map[string]any]("/"+category, 10000)
 	if err != nil {
 		return nil, err
 	}

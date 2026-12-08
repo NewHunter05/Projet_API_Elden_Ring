@@ -1,7 +1,8 @@
 {{/*
     Données attendues :
       .Armes              []Arme   la liste à afficher
-      .Page               int      numéro de la page actuelle (commence à 0)
+      .NumeroPage         int      numéro de la page affiché (commence à 1)
+      .NombrePages        int      nombre total de pages
       .AfficherPrecedent  bool     true s'il existe une page avant
       .PagePrecedente     int      numéro de la page d'avant
       .AfficherSuivant    bool     true s'il existe une page après
@@ -11,7 +12,7 @@
 
 <div class="titre-page">
     <h1>L'armurerie</h1>
-    <p>Page {{.Page}}</p>
+    <p>Page {{.NumeroPage}} sur {{.NombrePages}}</p>
 </div>
 
 <div class="grille">
