@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring – Recherche</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #14120f; color: #e8dfc8; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { color: #c8a85a; font-weight: 500; }
+  .bar { display: flex; gap: .5rem; position: relative; }
+  select, input { background: #1f1c16; color: inherit; border: 1px solid #4a4130; border-radius: 6px; padding: .6rem; font-size: 1rem; }
+  input { flex: 1; }
+  #dropdown { position: absolute; top: 100%; left: 0; right: 0; background: #1f1c16; border: 1px solid #4a4130; border-radius: 6px; margin: 4px 0 0; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; z-index: 10; }
+  #dropdown li { padding: .5rem .75rem; cursor: pointer; display: flex; align-items: center; gap: .6rem; }
+  #dropdown li:hover, #dropdown li.active { background: #332e22; }
+  #dropdown img { width: 32px; height: 32px; object-fit: contain; }
+  #card { margin-top: 1.5rem; background: #1f1c16; border: 1px solid #4a4130; border-radius: 10px; padding: 1.25rem; }
+  #card img { max-width: 160px; float: right; margin: 0 0 1rem 1rem; }
+  #card h2 { margin-top: 0; color: #c8a85a; }
+  dt { color: #c8a85a; margin-top: .8rem; text-transform: capitalize; }
+  dd { margin: .2rem 0 0; }
+  .msg { opacity: .7; padding: .5rem .75rem; }
+</style>
+</head>
+<body>
+<h1>Elden Ring – Recherche</h1>
+
+<div class="bar">
+  <select id="category"></select>
+  <input id="search" type="search" placeholder="Rechercher par nom…" autocomplete="off">
+  <ul id="dropdown" hidden></ul>
+</div>
+
+<div id="card" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const categorySel = $("category"), input = $("search"), dropdown = $("dropdown"), card = $("card");
+let results = [], activeIdx = -1, timer;
+
+const LABELS = { weapons: "Armes", shields: "Boucliers", armors: "Armures", ashes: "Cendres de guerre",
+  ammos: "Munitions", bosses: "Boss", classes: "Classes", creatures: "Créatures",
+  incantations: "Incantations", items: "Objets", locations: "Lieux", npcs: "PNJ" };
+
+fetch("/categories").then(r => r.json()).then(cats => {
+  cats.forEach(c => categorySel.add(new Option(LABELS[c] || c, c)));
+});
+
+async function search() {
+  const q = input.value.trim();
+  const url = `/search?category=${categorySel.value}&q=${encodeURIComponent(q)}`;
+  dropdown.replaceChildren(msg("Recherche…")); dropdown.hidden = false;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(await res.text());
+    results = await res.json();
+    renderDropdown();
+  } catch (e) {
+    dropdown.replaceChildren(msg("Erreur : " + e.message));
+  }
+}
+
+function msg(text) { const li = document.createElement("li"); li.className = "msg"; li.textContent = text; return li; }
+
+function renderDropdown() {
+  activeIdx = -1;
+  if (!results.length) { dropdown.replaceChildren(msg("Aucun résultat")); return; }
+  dropdown.replaceChildren(...results.map((item, i) => {
+    const li = document.createElement("li");
+    if (item.image) { const img = document.createElement("img"); img.src = item.image; img.alt = ""; li.append(img); }
+    li.append(item.name);
+    li.addEventListener("mousedown", () => choose(i));
+    return li;
+  }));
+}
+
+function choose(i) {
+  const item = results[i];
+  input.value = item.name;
+  dropdown.hidden = true;
+  showCard(item);
+}
+
+function formatValue(v) {
+  if (Array.isArray(v)) {
+    return v.map(e => {
+      if (e && typeof e === "object") return `${e.name} : ${e.amount ?? e.scaling ?? ""}`;
+      return String(e);
+    });
+  }
+  if (v && typeof v === "object") return Object.entries(v).map(([k, x]) => `${k} : ${x}`);
+  return [String(v)];
+}
+
+function showCard(item) {
+  card.replaceChildren();
+  if (item.image) { const img = document.createElement("img"); img.src = item.image; img.alt = item.name; card.append(img); }
+  const h = document.createElement("h2"); h.textContent = item.name; card.append(h);
+  if (item.description) { const p = document.createElement("p"); p.textContent = item.description; card.append(p); }
+
+  const dl = document.createElement("dl");
+  for (const [key, val] of Object.entries(item)) {
+    if (["id", "name", "image", "description"].includes(key)) continue;
+    const lines = formatValue(val).filter(s => s !== "" && s !== "null");
+    if (!lines.length) continue;
+    const dt = document.createElement("dt"); dt.textContent = key;
+    dl.append(dt);
+    lines.forEach(l => { const dd = document.createElement("dd"); dd.textContent = l; dl.append(dd); });
+  }
+  card.append(dl);
+  card.hidden = false;
+}
+
+input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 200); });
+input.addEventListener("focus", search);
+categorySel.addEventListener("change", () => { card.hidden = true; input.value = ""; search(); });
+input.addEventListener("blur", () => setTimeout(() => dropdown.hidden = true, 150));
+
+input.addEventListener("keydown", e => {
+  const items = dropdown.querySelectorAll("li:not(.msg)");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (!items.length) return;
+    activeIdx = (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((li, i) => li.classList.toggle("active", i === activeIdx));
+    items[activeIdx].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (activeIdx >= 0) choose(activeIdx);
+    else if (results.length) choose(0);
+  } else if (e.key === "Escape") {
+    dropdown.hidden = true;
+  }
+});
+</script>
+</body>
+</html>
