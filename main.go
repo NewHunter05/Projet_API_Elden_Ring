@@ -1,24 +1,22 @@
-package main 
+package main
 
 import (
 	"fmt"
-	"io"
-	"log"
 	"net/http"
+
+	"elden_ring/handlers"
 )
 
 func main() {
-	url := "https://eldenring.fanapis.com/api"
-	req, err := http.NewRequest("GET", url, nil)
-	if err != nil {
-		log.Fatal(err)
-	}
-	res, err := http.DefaultClient.Do(req)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer res.Body.Close()
+	fs := http.FileServer(http.Dir("static"))
+	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	body, err := io.ReadAll(res.Body)
-	fmt.Println(string(body))
+	// ← ICI : la route de la page d'accueil
+	http.HandleFunc("GET /{$}", handlers.Accueil)
+
+	fmt.Println("Serveur lancé sur http://localhost:8080")
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Println(err)
+	}
 }
