@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"elden_ring/favorites"
 	"fmt"
 	"html/template"
 	"net/http"
@@ -25,4 +26,32 @@ func PageIntrouvable(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		fmt.Println(err)
 	}
+}
+
+func AjouterAuxFavoris(w http.ResponseWriter, r *http.Request) {
+	id := r.FormValue("id")
+	if id == "" {
+		http.Error(w, "id manquant", http.StatusBadRequest)
+		return
+	}
+	err := favorites.AjouterFavori(id)
+	if err != nil {
+		http.Error(w, "impossible d'enregistrer le favori", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/armes/"+id, http.StatusSeeOther)
+}
+
+func RetirerDesFavoris(w http.ResponseWriter, r *http.Request) {
+	id := r.FormValue("id")
+	if id == "" {
+		http.Error(w, "id manquant", http.StatusBadRequest)
+		return
+	}
+	err := favorites.RetirerFavori(id)
+	if err != nil {
+		http.Error(w, "impossible de retirer le favori", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/armes/"+id, http.StatusSeeOther)
 }
