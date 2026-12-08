@@ -6,6 +6,9 @@ import (
 	"io"
 	"net/http"
 	"time"
+	"slices"
+	"sync"
+	"string"
 )
 
 const BaseURL = "https://eldenring.fanapis.com/api"
@@ -134,7 +137,7 @@ type Shields struct {
 	ScalesWith         []Scaling `json:"scalesWith"`
 }
 
-var client = &http.Client{Timeout: 5 * time.Second}
+var client = &http.Client{Timeout: 15 * time.Second}
 
 func get[T any](path string) ([]T, error) {
 	res, err := client.Get(BaseURL + path)
@@ -189,4 +192,52 @@ func GetNPCs(limit int) ([]NPCs, error) {
 }
 func GetShields(limit int) ([]Shields, error) {
 	return get[Shields](fmt.Sprintf("/shields?limit=%d", limit))
+}
+// Catégories interrogeables depuis la barre de recherche.
+var Categories = []string{
+	"weapons", "shields", "armors", "ashes", "ammos", "bosses",
+	"classes", "creatures", "incantations", "items", "locations", "npcs",
+}
+
+var (
+	mu    sync.Mutex
+	cache = map[string][]map[string]any{}
+)
+
+// catalog télécharge une catégorie une seule fois, puis la sert depuis le cache.
+func catalog(category string) ([]map[string]any, error) {
+	mu.Lock()
+	defer mu.Unlock()
+
+	if data, ok := cache[category]; ok {
+		return data, nil
+	}
+	data, err := get[map[string]any](fmt.Sprintf("/%s?limit=1000", category))
+	if err != nil {
+		return nil, err
+	}
+	cache[category] = data
+	return data, nil
+}
+func Search(category, query string, max int) ([]map[string]any, error) {
+	if !slices.Contains(Categories, category) {
+		return nil, fmt.Errorf("catégorie inconnue : %s", category)
+	}
+	all, err := catalog(category)
+	if err != nil {
+		return nil, err
+	}
+
+	q := strings.ToLower(strings.TrimSpace(query))
+	results := []map[string]any{}
+	for _, item := range all {
+		name, _ := item["name"].(string)
+		if q == "" || strings.Contains(strings.ToLower(name), q) {
+			results = append(results, item)
+			if len(results) >= max {
+				break
+			}
+		}
+	}
+	return results, nil
 }
