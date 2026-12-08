@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"time"
 	"slices"
+	"strings"
 	"sync"
-	"string"
+	"time"
 )
 
 const BaseURL = "https://eldenring.fanapis.com/api"
@@ -208,6 +208,7 @@ func GetShields(limit int) ([]Shields, error) {
 func GetWeapons(limit int) ([]Weapons, error) {
 	return get[Weapons](fmt.Sprintf("/weapons?limit=%d", limit))
 }
+
 // Catégories interrogeables depuis la barre de recherche.
 var Categories = []string{
 	"weapons", "shields", "armors", "ashes", "ammos", "bosses",
