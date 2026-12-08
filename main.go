@@ -13,6 +13,7 @@ func main() {
 
 	// ← ICI : la route de la page d'accueil
 	http.HandleFunc("GET /{$}", handlers.Accueil)
+	http.HandleFunc("/", handlers.PageIntrouvable)
 
 	fmt.Println("Serveur lancé sur http://localhost:8080")
 	err := http.ListenAndServe(":8080", nil)
