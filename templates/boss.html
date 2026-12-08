@@ -1,0 +1,44 @@
+{{/*
+    Données attendues :
+      .Boss   Boss   le boss à afficher
+*/}}
+{{template "header" .}}
+
+{{with .Boss}}
+<article class="fiche">
+    <div class="fiche-image">
+        {{if .Image}}<img src="{{.Image}}" alt="{{.Name}}">{{else}}<span class="sans-image">&#9760;</span>{{end}}
+    </div>
+
+    <div class="fiche-texte">
+        <p class="etiquette">{{.Region}}</p>
+        <h1>{{.Name}}</h1>
+        <p class="fiche-description">{{.Description}}</p>
+
+        <div class="fiche-stats">
+            <div class="bloc-stats">
+                <h2>Informations</h2>
+                <ul>
+                    {{if .Location}}<li><span>Lieu</span><strong>{{.Location}}</strong></li>{{end}}
+                    {{if .HealthPoints}}<li><span>Points de vie</span><strong>{{.HealthPoints}}</strong></li>{{end}}
+                </ul>
+            </div>
+
+            {{if .Drops}}
+            <div class="bloc-stats">
+                <h2>Butin</h2>
+                <ul>
+                    {{range .Drops}}<li><span>{{.}}</span></li>{{end}}
+                </ul>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</article>
+{{end}}
+
+<div class="fiche-actions">
+    <a class="lien-retour" href="javascript:history.back()">&larr; Retour</a>
+</div>
+
+{{template "footer" .}}

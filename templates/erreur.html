@@ -1,0 +1,15 @@
+{{/*
+    Données attendues :
+      .Code      int      le code HTTP (404, 500…)
+      .Message   string   un message clair pour l'utilisateur
+*/}}
+{{template "header" .}}
+
+<section class="erreur">
+    <p class="erreur-code">{{.Code}}</p>
+    <h1>Vous êtes mort</h1>
+    <p>{{.Message}}</p>
+    <a class="bouton" href="/">Retourner au site de grâce</a>
+</section>
+
+{{template "footer" .}}

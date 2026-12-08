@@ -1,0 +1,20 @@
+{{/*
+    Données attendues :
+      .Armes   []Arme   les armes en favori (récupérées une par une avec leur id)
+*/}}
+{{template "header" .}}
+
+<div class="titre-page">
+    <h1>Mes favoris</h1>
+    <p>Les armes que tu as gardées de côté.</p>
+</div>
+
+<div class="grille">
+    {{range .Armes}}
+        {{template "carte-arme" .}}
+    {{else}}
+        <p class="vide">Aucun favori pour l'instant. Ouvre une arme et clique sur « Ajouter aux favoris ».</p>
+    {{end}}
+</div>
+
+{{template "footer" .}}
