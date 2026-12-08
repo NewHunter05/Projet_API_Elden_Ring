@@ -22,6 +22,4 @@ func main() {
 	if err != nil {
 		fmt.Println(err)
 	}
-	mux := http.NewServeMux()
-	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 }
