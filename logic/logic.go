@@ -1,18 +1,27 @@
+// Package logic : la « logique » du site, en Go pur (aucun appel HTTP).
+// Recherche, filtres, pagination et favoris : ces fonctions reçoivent des
+// listes déjà téléchargées par le package api et les transforment.
+// Les fonctions avec [T any] sont génériques : elles marchent pour les
+// armes comme pour les boss.
 package logic
 
 import (
-	"strings"
 	"slices"
 	"sort"
+	"strings"
 
 	"elden_ring/api"
 )
 
+// Nombre d'armes affichées par page sur /armes.
 const TaillePage = 20
 
-func normaliser (s string) string {
+// normaliser met en minuscules et retire les espaces au début et à la fin :
+// « Moonveil », « moonveil » et « moonveil » deviennent identiques.
+func normaliser(s string) string {
 	return strings.ToLower(strings.TrimSpace(s))
 }
+
 // ---------------------------------------------------------------------------
 // Recherche
 // ---------------------------------------------------------------------------
